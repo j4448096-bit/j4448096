@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AduanaCheck: Importación Kia Spectra 2004</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .encabezado {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+
+    .encabezado p {
+      margin-top: 0.4rem;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .contenedor {
+      max-width: 760px;
+      margin: 1.25rem auto;
+      padding: 0 1rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .tarjeta {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      transition: transform 0.55s ease, background-color 0.3s ease;
+    }
+
+    .tarjeta h2 {
+      font-size: 1.15rem;
+      color: #1e3a8a;
+      margin-bottom: 0.75rem;
+    }
+
+    .tarjeta ul {
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .ficha-auto {
+      border-left: 5px solid #2563eb;
+    }
+
+    /* Giro de la tarjeta cuando la respuesta es incorrecta */
+    .tarjeta.girar-error {
+      animation: voltearTarjeta 0.65s ease;
+      border-top: 5px solid #dc2626;
+    }
+
+    @keyframes voltearTarjeta {
+      0% {
+        transform: perspective(900px) rotateY(0deg);
+      }
+      50% {
+        transform: perspective(900px) rotateY(180deg);
+      }
+      100% {
+        transform: perspective(900px) rotateY(360deg);
+      }
+    }
+
+    #progreso {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 0.35rem;
+    }
+
+    #pregunta-texto {
+      font-size: 1.05rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .opciones {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .btn-opcion {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-size: 0.98rem;
+      background-color: #f8fafc;
+      color: #0f172a;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-opcion:active {
+      transform: scale(0.99);
+    }
+
+    .btn-opcion.correcta {
+      background-color: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .btn-opcion.incorrecta {
+      background-color: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .retro {
+      margin-top: 0.9rem;
+      padding: 0.9rem;
+      border-radius: 8px;
+      font-size: 0.94rem;
+    }
+
+    .retro.exito {
+      background-color: #dcfce7;
+      border-left: 4px solid #16a34a;
+      color: #14532d;
+    }
+
+    .retro.fallo {
+      background-color: #fef2f2;
+      border-left: 4px solid #dc2626;
+      color: #7f1d1d;
+    }
+
+    .btn-principal {
+      margin-top: 1rem;
+      width: 100%;
+      min-height: 48px;
+      padding: 0.8rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #1e3a8a;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .oculto {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="encabezado">
+    <h1>Comercio Exterior: China → México</h1>
+    <p>Guía práctica y evaluación: Importación de vehículo usado</p>
+  </header>
+
+  <main class="contenedor">
+    <!-- Ficha de la mercancía -->
+    <section class="tarjeta ficha-auto">
+      <h2>🚗 Mercancía a importar</h2>
+      <ul>
+        <li><strong>Vehículo:</strong> Kia Spectra 2004 (usado)</li>
+        <li><strong>Color:</strong> Blanco</li>
+        <li><strong>Ruta:</strong> Puerto de salida en China → Puerto de Manzanillo, México</li>
+        <li><strong>Clave técnica (VIN):</strong> Fabricado en Corea del Sur (su serie empieza con <code>K</code>, no con 1, 4 o 5).</li>
+      </ul>
+    </section>
+
+    <!-- Módulo 1: Exportación China -->
+    <section class="tarjeta">
+      <h2>1. Exportación desde China</h2>
+      <p>Para que el auto pueda salir legalmente de China se requiere:</p>
+      <ul>
+        <li><strong>Factura Comercial (Commercial Invoice):</strong> Valor de venta y descripción exacta (marca, modelo, año, color y VIN).</li>
+        <li><strong>Lista de Empaque (Packing List):</strong> Peso y dimensiones del vehículo.</li>
+        <li><strong>Título / Baja de registro vehicular:</strong> Documento oficial que acredita la propiedad y baja en China.</li>
+        <li><strong>Declaración Aduanera y Licencia de Exportación:</strong> Trámite ante la aduana china (GACC) realizado por una empresa autorizada para exportar autos usados.</li>
+      </ul>
+    </section>
+
+    <!-- Módulo 2: El barco y transporte -->
+    <section class="tarjeta">
+      <h2>2. El barco y transporte marítimo</h2>
+      <p><strong>¿El barco ocupa permisos para entrar a México? Sí.</strong> Aunque los tramita la línea naviera (no tú como importador), el buque necesita:</p>
+      <ul>
+        <li><strong>Autorización de arribo y libre plática:</strong> Permiso de la Capitanía de Puerto / ASIPONA y sanidad internacional para atracar.</li>
+        <li><strong>Manifiesto de Carga Electrónico:</strong> Transmisión anticipada al SAT / ANAM declarando toda la mercancía a bordo (incluido el Kia).</li>
+        <li><strong>Bill of Lading (BL):</strong> Conocimiento de embarque marítimo que sirve como contrato de transporte y título de propiedad de la carga.</li>
+      </ul>
+    </section>
+
+    <!-- Módulo 3: Importación en México -->
+    <section class="tarjeta">
+      <h2>3. Importación definitiva en México</h2>
+      <p>Al llegar a puerto mexicano se exigen documentos y regulaciones no arancelarias (RRNA):</p>
+      <ul>
+        <li><strong>Agente Aduanal y Pedimento:</strong> Documento fiscal que declara la mercancía y el pago de impuestos (IGI, IVA, DTA).</li>
+        <li><strong>Padrón de Importadores:</strong> Registro activo ante el SAT.</li>
+        <li><strong>Decreto de Vehículos Usados:</strong> Regula qué años-modelo pueden entrar. <em>Ojo:</em> Un Kia 2004 con VIN que inicia con <code>K</code> (Corea) <strong>no</strong> aplica al trato preferencial del Decreto T-MEC (que pide VIN inicial 1, 4 o 5) y paga arancel general o enfrenta restricciones de importación definitiva.</li>
+        <li><strong>Certificado ambiental / físico-mecánico y REPUVE:</strong> Cumplimiento de normas de emisiones (SEMARNAT) e inscripción en el Registro Público Vehicular.</li>
+      </ul>
+    </section>
+
+    <!-- Módulo 4: Mini-cuestionario interactivo de 15 preguntas -->
+    <section class="tarjeta cuestionario">
+      <h2>📝 Mini-Cuestionario de Repaso (15 preguntas)</h2>
+      <p id="progreso">Pregunta 1 de 15</p>
+      <h3 id="pregunta-texto">Cargando pregunta...</h3>
+      <div id="opciones-container" class="opciones"></div>
+      <div id="retroalimentacion" class="retro oculto"></div>
+      <button id="btn-siguiente" class="btn-principal oculto">Siguiente pregunta →</button>
+    </section>
+  </main>
+
+  <script>
+    const preguntas = [
+      {
+        texto: "1. ¿Qué documento emite la naviera y funciona como contrato de transporte y título de propiedad de la carga marítima?",
+        opciones: [
+          "Bill of Lading (BL)",
+          "Padrón de Importadores",
+          "Certificado de emisiones SEMARNAT"
+        ],
+        correcta: 0,
+        errorComun: "Elegiste un documento aduanero o ambiental mexicano que no emite la empresa naviera.",
+        explicacion: "El Bill of Lading (BL) o conocimiento de embarque es el documento marítimo oficial que acredita el contrato de transporte y la titularidad del vehículo durante el trayecto."
+      },
+      {
+        texto: "2. ¿El barco en el que llega el Kia Spectra 2004 a México necesita permisos para entrar a puerto?",
+        opciones: [
+          "No, los buques mercantes entran libremente sin trámites",
+          "Sí, requiere autorización de arribo, libre plática y transmitir el Manifiesto de Carga",
+          "Solo necesita permiso si transporta más de 100 vehículos"
+        ],
+        correcta: 1,
+        errorComun: "Pensaste que el buque no requiere permisos portuarios o que depende de la cantidad de autos.",
+        explicacion: "La línea naviera debe tramitar autorización de arribo y libre plática ante la Capitanía de Puerto / ASIPONA y enviar el Manifiesto de Carga al SAT/ANAM antes de atracar."
+      },
+      {
+        texto: "3. ¿Quién tramita los permisos de navegación y atraque del buque en el puerto mexicano?",
+        opciones: [
+          "El comprador particular del Kia Spectra 2004",
+          "La línea naviera o su agente consignatario de buques",
+          "La Secretaría de Economía directamente"
+        ],
+        correcta: 1,
+        errorComun: "Atribuiste la gestión operativa del barco al importador del auto o a una dependencia comercial.",
+        explicacion: "Los permisos del barco son responsabilidad de la naviera y su agente consignatario; tú como importador te encargas de los trámites aduaneros de tu vehículo."
+      },
+      {
+        texto: "4. ¿Qué documento debe tramitarse en China para acreditar que el Kia Spectra 2004 ya no circula allá y puede exportarse?",
+        opciones: [
+          "El título de propiedad y certificado de baja de registro vehicular",
+          "El pedimento de importación definitiva",
+          "La constancia de inscripción al REPUVE"
+        ],
+        correcta: 0,
+        errorComun: "Confundiste un requisito de salida en origen (China) con trámites que se hacen hasta llegar a México.",
+        explicacion: "En China se exige acreditar la propiedad legal y dar de baja el registro nacional del automóvil antes de autorizar su exportación."
+      },
+      {
+        texto: "5. ¿Qué autoridad aduanera supervisa la salida legal del vehículo desde territorio chino?",
+        opciones: [
+          "ANAM (Agencia Nacional de Aduanas de México)",
+          "GACC (Administración General de Aduanas de China)",
+          "CAPUFE"
+        ],
+        correcta: 1,
+        errorComun: "Seleccionaste un organismo mexicano que no tiene jurisdicción dentro de China.",
+        explicacion: "La GACC es la autoridad aduanera de China encargada de validar la declaración de exportación y la licencia correspondiente."
+      },
+      {
+        texto: "6. ¿Qué datos del Kia Spectra 2004 son indispensables en la Factura Comercial (Commercial Invoice)?",
+        opciones: [
+          "Únicamente el nombre del capitán del barco",
+          "Marca, modelo, año (2004), color (blanco), número VIN y valor de la operación",
+          "Solo el puerto de destino en México"
+        ],
+        correcta: 1,
+        errorComun: "Omitiste los datos de identificación física y comercial del vehículo.",
+        explicacion: "La factura comercial debe identificar con exactitud la mercancía (incluyendo serie VIN, año, color y valor) para poder clasificarla y calcular impuestos en aduana."
+      },
+      {
+        texto: "7. ¿Para qué sirve el Packing List (Lista de Empaque) en el envío marítimo del vehículo?",
+        opciones: [
+          "Para detallar peso, dimensiones y características físicas del bulto o unidad embarcada",
+          "Para sustituir el pago del IVA en México",
+          "Para autorizar al conductor a circular sin placas"
+        ],
+        correcta: 0,
+        errorComun: "Le diste una función fiscal o de tránsito vial que no corresponde al Packing List.",
+        explicacion: "El Packing List facilita la logística portuaria y la inspección aduanera al especificar peso bruto/neto y medidas exactas del vehículo."
+      },
+      {
+        texto: "8. ¿Qué dato técnico del Kia Spectra 2004 revela que fue fabricado en Corea del Sur y no en Norteamérica?",
+        opciones: [
+          "Que su carrocería es color blanco",
+          "Que su número de identificación vehicular (VIN) empieza con la letra 'K'",
+          "Que es transmisión automática"
+        ],
+        correcta: 1,
+        errorComun: "Te basaste en características estéticas o mecánicas que no indican el país de manufactura.",
+        explicacion: "El primer dígito o letra del VIN identifica el país de fabricación: la 'K' corresponde a Corea del Sur, mientras que 1, 4 y 5 corresponden a Estados Unidos."
+      },
+      {
+        texto: "9. ¿Por qué importa que el VIN del Kia Spectra 2004 inicie con 'K' al querer importarlo definitivamente a México?",
+        opciones: [
+          "Porque el Decreto de autos usados con arancel preferencial T-MEC exige VIN que inicie con 1, 4 o 5",
+          "Porque los autos con letra 'K' no pagan ningún impuesto en México",
+          "Porque solo los autos con letra 'K' pueden viajar en barco"
+        ],
+        correcta: 0,
+        errorComun: "Ignoraste la regla de origen del VIN establecida en el Decreto automotriz mexicano.",
+        explicacion: "Al iniciar con 'K' (Corea del Sur), el vehículo no entra bajo el esquema preferencial de origen Norteamérica (1, 4 o 5) y queda sujeto a restricciones y aranceles generales."
+      },
+      {
+        texto: "10. ¿Qué figura legal es indispensable contratar en México para elaborar y presentar el pedimento de importación?",
+        opciones: [
+          "Un Agente Aduanal autorizado",
+          "Un vendedor de seguros automotrices",
+          "Un inspector de tránsito municipal"
+        ],
+        correcta: 0,
+        errorComun: "Elegiste a alguien sin patente legal para despachar mercancías ante la aduana.",
+        explicacion: "El Agente Aduanal es el profesional autorizado por la autoridad fiscal para promover el despacho aduanero y elaborar el pedimento."
+      },
+      {
+        texto: "11. ¿Qué documento fiscal oficial comprueba la legal estancia e importación del Kia Spectra en México?",
+        opciones: [
+          "El pedimento de importación pagado y modulado",
+          "La cotización de la naviera china",
+          "El recibo de pago de casetas"
+        ],
+        correcta: 0,
+        errorComun: "Seleccionaste un comprobante comercial o de viaje sin validez aduanera.",
+        explicacion: "El pedimento de importación con su certificación de pago de contribuciones es el documento legal que acredita la importación en México."
+      },
+      {
+        texto: "12. ¿Qué registro previo ante el SAT necesita el importador para introducir mercancías a México?",
+        opciones: [
+          "Padrón de Importadores",
+          "Licencia de conducir tipo A",
+          "Registro Federal de Escuelas"
+        ],
+        correcta: 0,
+        errorComun: "Elegiste un trámite ajeno al comercio exterior y al SAT.",
+        explicacion: "Estar inscrito y activo en el Padrón de Importadores es requisito obligatorio para realizar importaciones formales."
+      },
+      {
+        texto: "13. ¿Qué regulación ambiental (RRNA) debe cumplir un vehículo usado para ingresar a México?",
+        opciones: [
+          "Certificado de cumplimiento de límites máximos permisibles de emisión de contaminantes (SEMARNAT)",
+          "Permiso de pesca comercial",
+          "Certificado de pintura ecológica"
+        ],
+        correcta: 0,
+        errorComun: "Seleccionaste una regulación inexistente o de otro sector económico.",
+        explicacion: "Los vehículos usados deben cumplir con las Normas Oficiales Mexicanas de emisiones contaminantes supervisadas por SEMARNAT antes de su importación definitiva."
+      },
+      {
+        texto: "14. ¿Qué trámite vehicular se realiza en México para dar de alta el auto importado en la base de seguridad nacional?",
+        opciones: [
+          "Inscripción en el REPUVE (Registro Público Vehicular)",
+          "Registro en la Capitanía de Puerto",
+          "Alta en el Padrón de Exportadores de China"
+        ],
+        correcta: 0,
+        errorComun: "Confundiste el registro vehicular nacional con trámites portuarios o extranjeros.",
+        explicacion: "El REPUVE otorga certeza jurídica y registra el VIN del vehículo importado en el sistema nacional mexicano."
+      },
+      {
+        texto: "15. ¿Qué impuestos principales se determinan y pagan en el pedimento de importación definitiva en México?",
+        opciones: [
+          "IGI (Impuesto General de Importación), IVA y DTA (Derecho de Trámite Aduanero)",
+          "Únicamente impuesto predial",
+          "Ninguno, los autos modelo 2004 están exentos por antigüedad"
+        ],
+        correcta: 0,
+        errorComun: "Pensaste que un auto usado está exento de contribuciones o que paga un impuesto inmobiliario.",
+        explicacion: "Toda importación definitiva causa el pago de arancel (IGI), Derecho de Trámite Aduanero (DTA) e Impuesto al Valor Agregado (IVA), entre otras contribuciones aplicables."
+      }
+    ];
+
+    let indiceActual = 0;
+    let puntaje = 0;
+    let respondida = false;
+
+    const elTarjetaQuiz = document.querySelector(".cuestionario");
+    const elProgreso = document.getElementById("progreso");
+    const elPregunta = document.getElementById("pregunta-texto");
+    const elOpciones = document.getElementById("opciones-container");
+    const elRetro = document.getElementById("retroalimentacion");
+    const elBtnSiguiente = document.getElementById("btn-siguiente");
+
+    function mostrarPregunta() {
+      respondida = false;
+      elTarjetaQuiz.classList.remove("girar-error");
+      elRetro.classList.add("oculto");
+      elRetro.classList.remove("exito", "fallo");
+      elBtnSiguiente.classList.add("oculto");
+      elOpciones.innerHTML = "";
+
+      const actual = preguntas[indiceActual];
+      elProgreso.textContent = `Pregunta ${indiceActual + 1} de ${preguntas.length}`;
+      elPregunta.textContent = actual.texto;
+
+      actual.opciones.forEach((opcion, idx) => {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "btn-opcion";
+        boton.textContent = opcion;
+        boton.addEventListener("click", () => seleccionarOpcion(idx, boton));
+        elOpciones.appendChild(boton);
+      });
+    }
+
+    function seleccionarOpcion(idx, botonElegido) {
+      if (respondida) return;
+      respondida = true;
+
+      const actual = preguntas[indiceActual];
+      const todosBotones = elOpciones.querySelectorAll(".btn-opcion");
+      const textoCorrecto = actual.opciones[actual.correcta];
+
+      if (idx === actual.correcta) {
+        puntaje++;
+        botonElegido.classList.add("correcta");
+        elRetro.classList.add("exito");
+        elRetro.innerHTML = `<strong>¡Excelente! Respuesta correcta.</strong>`;
+      } else {
+        botonElegido.classList.add("incorrecta");
+        todosBotones[actual.correcta].classList.add("correcta");
+
+        elTarjetaQuiz.classList.remove("girar-error");
+        void elTarjetaQuiz.offsetWidth;
+        elTarjetaQuiz.classList.add("girar-error");
+
+        elRetro.classList.add("fallo");
+        elRetro.innerHTML = `
+          <strong>❌ Respuesta incorrecta.</strong><br>
+          <strong>Tu error:</strong> ${actual.errorComun}<br>
+          <strong>Opción correcta:</strong> ${textoCorrecto}<br>
+          <strong>¿Por qué?:</strong> ${actual.explicacion}
+        `;
+      }
+
+      elRetro.classList.remove("oculto");
+      elBtnSiguiente.textContent =
+        indiceActual < preguntas.length - 1 ? "Siguiente pregunta →" : "Ver resultado final";
+      elBtnSiguiente.classList.remove("oculto");
+    }
+
+    function mostrarResultadoFinal() {
+      elTarjetaQuiz.classList.remove("girar-error");
+      elProgreso.textContent = "Cuestionario de 15 preguntas completado";
+      elPregunta.textContent = `Obtuviste ${puntaje} de ${preguntas.length} aciertos.`;
+      elOpciones.innerHTML = "";
+      elRetro.classList.remove("exito", "fallo", "oculto");
+      elRetro.style.backgroundColor = "#eff6ff";
+      elRetro.style.borderLeft = "4px solid #2563eb";
+      elRetro.style.color = "#0f172a";
+
+      if (puntaje >= 12) {
+        elRetro.innerHTML = "<strong>¡Gran dominio del tema!</strong> Comprendes muy bien los documentos de exportación, los permisos marítimos del buque y las regulaciones de importación en México.";
+      } else if (puntaje >= 8) {
+        elRetro.innerHTML = "<strong>Buen avance.</strong> Repasa las tarjetas de arriba sobre el VIN del Kia Spectra 2004 y los permisos portuarios para lograr el puntaje perfecto.";
+      } else {
+        elRetro.innerHTML = "<strong>Sigue practicando.</strong> Lee con calma los 3 módulos educativos de arriba e intenta de nuevo el cuestionario.";
+      }
+
+      elBtnSiguiente.textContent = "Repetir las 15 preguntas";
+      elBtnSiguiente.classList.remove("oculto");
+    }
+
+    elBtnSiguiente.addEventListener("click", () => {
+      if (elBtnSiguiente.textContent === "Repetir las 15 preguntas") {
+        indiceActual = 0;
+        puntaje = 0;
+        elRetro.removeAttribute("style");
+        mostrarPregunta();
+        return;
+      }
+
+      indiceActual++;
+      if (indiceActual < preguntas.length) {
+        mostrarPregunta();
+      } else {
+        mostrarResultadoFinal();
+      }
+    });
+
+    mostrarPregunta();
+  </script>
+</body>
+</html>
